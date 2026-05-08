@@ -1,4 +1,4 @@
-import { createUser, getAllUsers } from '../services/users'
+import { createUser, getAllUsers } from '../services/users.js'
 
 export const registerUser = async (req, res) => {
   const user = await createUser(req.body)
@@ -13,6 +13,7 @@ export const getUsers = async (req, res) => {
   const users = await getAllUsers()
 
   res.status(200).json({
+    status: 200,
     data: users,
   })
 }

@@ -5,7 +5,7 @@ import pino from 'pino-http'
 import { getEnvVariable } from './utils/env.js'
 import { notFoundHandler } from './middlewares/notFoundHandler.js'
 import { errorHandler } from './middlewares/errorHandler.js'
-import { router } from './routers/users.js'
+import router from './routers/users.js'
 
 const PORT = Number(getEnvVariable('PORT', 3002))
 
