@@ -1,11 +1,11 @@
-import express from 'express'
+import express, { Router } from 'express'
 import cors from 'cors'
 import pino from 'pino-http'
 
 import { getEnvVariable } from './utils/env.js'
 import { notFoundHandler } from './middlewares/notFoundHandler.js'
 import { errorHandler } from './middlewares/errorHandler.js'
-import { getAllUsers } from './services/users.js'
+import { router } from './routers/users.js'
 
 const PORT = Number(getEnvVariable('PORT', 3002))
 
@@ -22,15 +22,7 @@ export const startServer = () => {
       },
     }),
   )
-
-  app.get('/users', async (req, res) => {
-    const users = await getAllUsers()
-
-    res.status(200).json({
-      data: users,
-    })
-  })
-
+  app.use(router)
   app.get('/', (req, res) => {
     res.send('Hello World')
   })
